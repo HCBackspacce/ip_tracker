@@ -1,0 +1,23 @@
+<h1 class="mb-4">Welcome, <%= current_user.name %></h1>
+<p>Your current IP: <code><%= @current_ip %></code></p>
+
+<h3 class="mt-4">Recent Logs</h3>
+<table class="table table-striped">
+  <thead>
+    <tr><th>Time</th><th>IP</th><th>User</th></tr>
+  </thead>
+  <tbody>
+    <% @logs.each do |log| %>
+      <tr>
+        <td><%= log.created_at.strftime("%d-%b %H:%M") %></td>
+        <td><%= log.ip %></td>
+        <td><%= log.user.email %></td>
+        <td>
+            <%= link_to "Delete", access_log_path(log),
+                data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+                class: "btn btn-sm btn-danger" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
